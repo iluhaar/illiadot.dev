@@ -1,98 +1,136 @@
 <!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <meta name="robots" content="noindex" />
-        <title>For Iryna — KuroCat</title>
-        <link rel="icon" href="/favicon.svg" />
-        <link rel="stylesheet" href="/styles.css" />
-        <style>
-            body {
-                min-height: 100svh;
-                display: grid;
-                place-items: center;
-                text-align: center;
-                background: radial-gradient(ellipse at top, #ffe2dc, var(--bg) 70%);
-            }
-            .cat { width: min(16rem, 80%); }
-            .gift { color: #983d4d; font: italic 1.4rem Georgia, serif; }
-            h1 { font: bold clamp(3rem, 12vw, 5rem)/1.2 Georgia, serif; letter-spacing: -0.05em; }
-            .note { max-width: 22rem; margin: 0.8rem auto 2rem; font-size: 1.1rem; }
-            #download {
-                display: inline-flex;
-                align-items: center;
-                gap: 0.7rem;
-                border-radius: 2rem;
-                padding: 0.9rem 1.6rem;
-                background: #28222c;
-                color: white;
-                text-decoration: none;
-                font-weight: 600;
-            }
-            #download:hover { background: #873345; }
-            #download:not([href]) { background: var(--border); color: var(--muted); }
-            small { display: block; color: var(--muted); margin-top: 0.7rem; }
-            main img { width: 100%; margin-top: 2rem; border-radius: 1rem; }
-        </style>
-    </head>
-    <body>
-        <main class="container">
-            <svg class="cat" viewBox="0 0 260 180" aria-hidden="true">
-                <ellipse cx="130" cy="155" rx="117" ry="9" fill="#eedbd6" />
-                <path fill="#dc526c" d="M130 32 116 18C105 6 122-3 130 9 138-3 155 6 144 18Z" />
-                <path fill="#28222c" d="M46 137Q34 95 56 70L58 25Q59 16 67 21L103 44Q130 38 157 44L193 21Q201 16 202 25L204 70Q226 95 214 137Z" />
-                <path fill="#f3a5ab" d="M68 57V34L87 47ZM192 57V34L173 47Z" />
-                <g fill="#fff4dd">
-                    <ellipse cx="95" cy="83" rx="6" ry="9" />
-                    <ellipse cx="165" cy="83" rx="6" ry="9" />
-                    <path d="M124 88h12l-6 6Z" />
-                </g>
-                <path d="M119 96q5 7 11-2 6 9 11 2" fill="none" stroke="#fff4dd" stroke-width="3" stroke-linecap="round" />
-                <rect x="29" y="126" width="202" height="29" rx="8" fill="#fff9f3" stroke="#28222c" stroke-width="4" />
-                <path d="M41 143H219" stroke="#d3aca8" stroke-width="9" stroke-dasharray="14 4" />
-                <g fill="#39323e">
-                    <rect x="66" y="110" width="41" height="29" rx="14" />
-                    <rect x="153" y="110" width="41" height="29" rx="14" />
-                </g>
-            </svg>
-            <p class="gift">For Iryna</p>
-            <h1>KuroCat</h1>
-            <p class="note">A little black cat to keep you company and type along with you.</p>
-            <a id="download">
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-                    <path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z" />
-                </svg>
-                Download for Windows
-            </a>
-            <small id="release" role="status"></small>
-            <noscript><a href="https://github.com/iluhaar/KuroCat/releases/latest">View latest release on GitHub</a></noscript>
 
-            <!-- Add screenshots here, e.g. <img src="/iryna-gift/desktop.webp" alt="KuroCat on the desktop" /> -->
-        </main>
-        <script type="module">
-            const link = document.getElementById('download');
-            const details = document.getElementById('release');
-            details.textContent = 'Checking for the latest release…';
-            try {
-                const response = await fetch('https://api.github.com/repos/iluhaar/KuroCat/releases/latest');
-                if (!response.ok && response.status !== 404) throw new Error(response.statusText);
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>For Iryna — KuroCat</title>
+  <link rel="icon" href="/favicon.svg" />
+  <link rel="stylesheet" href="/styles.css" />
+  <style>
+    body {
+      min-height: 100svh;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      background: radial-gradient(ellipse at top, #ffe2dc, var(--bg) 70%);
+    }
 
-                const release = response.ok ? await response.json() : null;
-                const installer = release?.assets.find(asset => /-x64-setup\.exe$/i.test(asset.name));
-                if (installer) {
-                    link.href = installer.browser_download_url;
-                    const size = (installer.size / 1_000_000).toFixed(1);
-                    details.textContent = `Windows x64 · ${release.tag_name} · ${size} MB`;
-                } else {
-                    link.textContent = 'Windows download coming soon';
-                    details.textContent = 'Windows x64';
-                }
-            } catch {
-                link.href = 'https://github.com/iluhaar/KuroCat/releases/latest';
-                link.textContent = 'View latest release on GitHub';
-                details.textContent = 'Couldn’t check for the Windows installer.';
-            }
-        </script>
-    </body>
+    .cat {
+      width: min(16rem, 80%);
+    }
+
+    .gift {
+      color: #983d4d;
+      font: italic 1.4rem Georgia, serif;
+    }
+
+    h1 {
+      font: bold clamp(3rem, 12vw, 5rem)/1.2 Georgia, serif;
+      letter-spacing: -0.05em;
+    }
+
+    .note {
+      max-width: 22rem;
+      margin: 0.8rem auto 2rem;
+      font-size: 1.1rem;
+    }
+
+    #download {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      border-radius: 2rem;
+      padding: 0.9rem 1.6rem;
+      background: #28222c;
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    #download:hover {
+      background: #873345;
+    }
+
+    #download:not([href]) {
+      background: var(--border);
+      color: var(--muted);
+    }
+
+    small {
+      display: block;
+      color: var(--muted);
+      margin-top: 0.7rem;
+    }
+
+    main img {
+      width: 100%;
+      margin-top: 2rem;
+      border-radius: 1rem;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <svg class="cat" viewBox="0 0 260 180" aria-hidden="true">
+      <ellipse cx="130" cy="155" rx="117" ry="9" fill="#eedbd6" />
+      <path fill="#dc526c" d="M130 32 116 18C105 6 122-3 130 9 138-3 155 6 144 18Z" />
+      <path fill="#28222c"
+        d="M46 137Q34 95 56 70L58 25Q59 16 67 21L103 44Q130 38 157 44L193 21Q201 16 202 25L204 70Q226 95 214 137Z" />
+      <path fill="#f3a5ab" d="M68 57V34L87 47ZM192 57V34L173 47Z" />
+      <g fill="#fff4dd">
+        <ellipse cx="95" cy="83" rx="6" ry="9" />
+        <ellipse cx="165" cy="83" rx="6" ry="9" />
+        <path d="M124 88h12l-6 6Z" />
+      </g>
+      <path d="M119 96q5 7 11-2 6 9 11 2" fill="none" stroke="#fff4dd" stroke-width="3" stroke-linecap="round" />
+      <rect x="29" y="126" width="202" height="29" rx="8" fill="#fff9f3" stroke="#28222c" stroke-width="4" />
+      <path d="M41 143H219" stroke="#d3aca8" stroke-width="9" stroke-dasharray="14 4" />
+      <g fill="#39323e">
+        <rect x="66" y="110" width="41" height="29" rx="14" />
+        <rect x="153" y="110" width="41" height="29" rx="14" />
+      </g>
+    </svg>
+    <p class="gift">For Iryna</p>
+    <h1>Little friends</h1>
+    <p class="note">A little friends to keep you company:</p>
+    <a id="download">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+        <path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z" />
+      </svg>
+      Download for Windows
+    </a>
+    <small id="release" role="status"></small>
+    <noscript><a href="https://github.com/iluhaar/KuroCat/releases/latest">View latest release on GitHub</a></noscript>
+
+    <!-- Add screenshots here, e.g. <img src="/iryna-gift/desktop.webp" alt="KuroCat on the desktop" /> -->
+  </main>
+  <script type="module">
+    const link = document.getElementById('download');
+    const details = document.getElementById('release');
+    details.textContent = 'Checking for the latest release…';
+    try {
+      const response = await fetch('https://api.github.com/repos/iluhaar/KuroCat/releases/latest');
+      if (!response.ok && response.status !== 404) throw new Error(response.statusText);
+
+      const release = response.ok ? await response.json() : null;
+      const installer = release?.assets.find(asset => /-x64-setup\.exe$/i.test(asset.name));
+      if (installer) {
+        link.href = installer.browser_download_url;
+        const size = (installer.size / 1_000_000).toFixed(1);
+        details.textContent = `Windows x64 · ${release.tag_name} · ${size} MB`;
+      } else {
+        link.textContent = 'Windows download coming soon';
+        details.textContent = 'Windows x64';
+      }
+    } catch {
+      link.href = 'https://github.com/iluhaar/KuroCat/releases/latest';
+      link.textContent = 'View latest release on GitHub';
+      details.textContent = 'Couldn’t check for the Windows installer.';
+    }
+  </script>
+</body>
+
 </html>
