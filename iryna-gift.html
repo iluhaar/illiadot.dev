@@ -74,23 +74,72 @@
 
 <body>
   <main class="container">
-    <svg class="cat" viewBox="0 0 260 180" aria-hidden="true">
-      <ellipse cx="130" cy="155" rx="117" ry="9" fill="#eedbd6" />
-      <path fill="#dc526c" d="M130 32 116 18C105 6 122-3 130 9 138-3 155 6 144 18Z" />
-      <path fill="#28222c"
-        d="M46 137Q34 95 56 70L58 25Q59 16 67 21L103 44Q130 38 157 44L193 21Q201 16 202 25L204 70Q226 95 214 137Z" />
-      <path fill="#f3a5ab" d="M68 57V34L87 47ZM192 57V34L173 47Z" />
-      <g fill="#fff4dd">
-        <ellipse cx="95" cy="83" rx="6" ry="9" />
-        <ellipse cx="165" cy="83" rx="6" ry="9" />
-        <path d="M124 88h12l-6 6Z" />
-      </g>
-      <path d="M119 96q5 7 11-2 6 9 11 2" fill="none" stroke="#fff4dd" stroke-width="3" stroke-linecap="round" />
-      <rect x="29" y="126" width="202" height="29" rx="8" fill="#fff9f3" stroke="#28222c" stroke-width="4" />
-      <path d="M41 143H219" stroke="#d3aca8" stroke-width="9" stroke-dasharray="14 4" />
-      <g fill="#39323e">
-        <rect x="66" y="110" width="41" height="29" rx="14" />
-        <rect x="153" y="110" width="41" height="29" rx="14" />
+    <svg class="cat" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 400 400" role="img">
+      <title>Мія</title>
+      <defs>
+        <radialGradient id="fur" cx=".38" cy=".2" r=".83">
+          <stop stop-color="#36363e"/>
+          <stop offset=".76" stop-color="#171719"/>
+          <stop offset="1" stop-color="#0d0c10"/>
+        </radialGradient>
+        <linearGradient id="iris" x2="0" y2="1">
+          <stop stop-color="#824610"/>
+          <stop offset="1" stop-color="#edac38"/>
+        </linearGradient>
+        <linearGradient id="gold" x2=".3" y2="1">
+          <stop stop-color="#fff3ac"/>
+          <stop offset=".65" stop-color="#ffc559"/>
+          <stop offset="1" stop-color="#c5782b"/>
+        </linearGradient>
+        <g id="ear">
+          <path fill="url(#fur)" d="M66 159Q53 87 69 49C77 23 112 55 163 101Z"/>
+          <path fill="#493937" d="M80 132Q73 80 82 59Q91 51 140 102Z"/>
+        </g>
+        <g id="eye">
+          <circle r="35" fill="#08080a"/>
+          <circle r="32" fill="url(#iris)"/>
+          <circle cy="-3" r="21" fill="#0e1012"/>
+          <circle cx="-10" cy="-14" r="6.5" fill="#fff"/>
+          <circle cx="11" cy="10" r="2.8" fill="#fff" opacity=".65"/>
+        </g>
+        <path id="whiskers" d="M97 216Q63 207 35 211M95 228Q59 230 41 244"/>
+        <g id="paw">
+          <path fill="#fcf9ef" stroke="#2c2f38" stroke-width="3" d="M-39 2C-37-43 37-41 39 2Q41 29 18 26Q0 35-18 26Q-41 29-39 2Z"/>
+          <path d="M-18 26Q-21 20-18 12M18 26Q21 20 18 12" fill="none" stroke="#afa9a4" stroke-width="3"/>
+        </g>
+      </defs>
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <path d="M270 341C376 364 374 268 351 283" fill="none" stroke="#171719" stroke-width="34"/>
+        <path d="M351 283C374 268 376 364 270 341" fill="none" stroke="#fcf9ef" stroke-width="34" stroke-dasharray="31 200"/>
+        <path fill="url(#fur)" d="M89 336Q84 276 134 226H266Q316 276 311 336Q200 386 89 336"/>
+        <path fill="#fcf9ef" d="M139 263Q146 318 169 358Q200 365 231 358Q254 318 261 263Z"/>
+        <path fill="#fcf9ef" d="M99 282L131 265L146 293L93 308Z"/>
+        <path d="M124 263Q200 301 276 263" fill="none" stroke="#ac596b" stroke-width="23"/>
+        <path d="M124 261Q200 299 276 261" fill="none" stroke="#ef91a8" stroke-width="17"/>
+        <g stroke="#995521" stroke-width="2.5">
+          <circle cx="200" cy="292" r="7" fill="none"/>
+          <circle cx="200" cy="312" r="16" fill="url(#gold)"/>
+          <path d="M185 309H215M200 318V328"/>
+          <circle cx="200" cy="317" r="3" fill="#673f26"/>
+        </g>
+        <use xlink:href="#ear"/>
+        <use xlink:href="#ear" transform="translate(400) scale(-1 1)"/>
+        <path fill="url(#fur)" d="M55 186C55 116 121 77 200 77S345 116 345 186C345 245 289 275 200 275S55 245 55 186"/>
+        <g transform="translate(200 185) scale(2.4)">
+          <path fill="#fcf9ef" d="M-2-29C-10-14-3 5-24 9Q-34 13-46 7C-40 45 37 48 47 6C32 13 11 12 8 0Q2-31-2-29"/>
+          <ellipse cx="3" cy="26" rx="11" ry="5.5" transform="rotate(-10 3 26)" fill="#171719"/>
+        </g>
+        <use xlink:href="#eye" transform="translate(135 177) scale(1)"/>
+        <use xlink:href="#eye" transform="translate(265 177) scale(1)"/>
+        <path d="M200 212V217C199 228 184 228 181 220M200 217C201 228 216 228 219 220" fill="none" stroke="#49494c" stroke-width="4"/>
+        <path d="M189 204C189 198 211 198 211 204Q200 222 189 204" fill="#e49b94"/>
+        <path d="M195 203L199 202.5" stroke="#fff" stroke-opacity=".45" stroke-width="2"/>
+        <g fill="none" stroke="#fffdf5" stroke-opacity="0.86" stroke-width="3">
+          <use xlink:href="#whiskers"/>
+          <use xlink:href="#whiskers" transform="translate(400) scale(-1 1)"/>
+        </g>
+        <use xlink:href="#paw" x="121" y="338"/>
+        <use xlink:href="#paw" x="279" y="338"/>
       </g>
     </svg>
     <p class="gift">Для Ірини</p>
