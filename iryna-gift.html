@@ -42,31 +42,104 @@
       font-size: 1.1rem;
     }
 
-    #download {
+    .downloads {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-top: 0.7rem;
+    }
+
+    .download {
+      position: relative;
       display: inline-flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.55rem;
+      border: 1.5px solid #e4c9cf;
       border-radius: 2rem;
-      padding: 0.9rem 1.6rem;
-      background: #28222c;
-      color: white;
+      padding: 0.65rem 1rem 0.65rem 0.85rem;
+      background: color-mix(in srgb, white 62%, transparent);
+      color: #28222c;
       text-decoration: none;
       font-weight: 600;
+      white-space: nowrap;
+      transition: background 160ms ease, color 160ms ease, border-color 160ms ease;
     }
 
-    #download:hover {
+    .download svg {
+      flex: none;
+    }
+
+    .download .text {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1.15;
+      text-align: left;
+    }
+
+    .download .hint {
+      min-height: 0.95rem;
+      font-size: 0.72rem;
+      font-weight: 500;
+      opacity: 0.72;
+    }
+
+    .download.is-current {
+      background: #28222c;
+      border-color: #28222c;
+      color: white;
+    }
+
+    .download:hover {
       background: #873345;
+      border-color: #873345;
+      color: white;
     }
 
-    #download:not([href]) {
+    .download:focus-visible {
+      outline: 2px solid #873345;
+      outline-offset: 3px;
+    }
+
+    .download:not([href]) {
       background: var(--border);
+      border-color: transparent;
       color: var(--muted);
+      pointer-events: none;
     }
 
-    small {
+    .alts {
+      margin-top: 0.85rem;
+      font-size: 0.92rem;
+    }
+
+    .alts a {
+      color: #983d4d;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .alts a:hover {
+      text-decoration: underline;
+    }
+
+    #release {
       display: block;
       color: var(--muted);
       margin-top: 0.7rem;
+    }
+
+    .sr {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     main img {
@@ -154,39 +227,160 @@
     </svg>
     <p class="gift">Для Ірини</p>
     <h1>Маленькі друзі</h1>
-    <a id="download">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-        <path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z" />
-      </svg>
-      Download for Windows
-    </a>
-    <small id="release" role="status"></small>
+    <div class="downloads" id="downloads">
+      <a class="download" data-os="windows">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+          <path d="M1 1h8v8H1zm10 0h8v8h-8zM1 11h8v8H1zm10 0h8v8h-8z" />
+        </svg>
+        <span class="text">
+          <span class="label"><span class="sr">Download for </span>Windows</span>
+          <span class="hint"></span>
+        </span>
+      </a>
+      <a class="download" data-os="macos">
+        <svg width="18" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M16.37 1.43c0 1.14-.5 2.27-1.18 3.08-.74.9-1.99 1.57-2.99 1.57-.12 0-.23-.02-.3-.03-.01-.06-.04-.22-.04-.39 0-1.15.57-2.27 1.2-2.98.81-.94 2.15-1.64 3.25-1.68.03.13.06.28.06.43zm4.56 15.71c-.03.07-.46 1.58-1.52 3.12-.94 1.34-1.94 2.71-3.43 2.71-1.52 0-1.9-.88-3.63-.88-1.7 0-2.3.91-3.67.91-1.38 0-2.33-1.26-3.43-2.8-1.29-1.82-2.32-4.63-2.32-7.28 0-4.28 2.8-6.55 5.49-6.55 1.45 0 2.67.95 3.6.95.88 0 2.25-1.01 3.9-1.01.61 0 2.89.06 4.38 2.19-.13.09-2.47 1.37-2.47 4.24 0 3.26 2.85 4.42 2.95 4.45-.03.07-.45 1.55-1.35 2.95z" />
+        </svg>
+        <span class="text">
+          <span class="label"><span class="sr">Download for </span>macOS</span>
+          <span class="hint"></span>
+        </span>
+      </a>
+      <a class="download" data-os="linux">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path
+            d="M12.1 2c-1.5.1-2.7 1.2-3.1 2.6-.2.2-1.1.6-1.3 1.2-.4.9.1 1.8.1 2.8 0 .3-.5.8-.6 1.3-.2.6 0 1.3.5 1.6.1 1 .1 1.9-.3 2.8-.2.5.1 1.1.6 1.3.6.2 1.3.2 2-.1.2-.1.6-.2.9-.2h.5c.3 0 .7.1.9.2.7.3 1.4.3 2 .1.5-.2.8-.8.6-1.3-.4-.9-.4-1.8-.3-2.8.5-.3.7-1 .5-1.6-.1-.5-.6-1-.6-1.3 0-1 .5-1.9.1-2.8-.2-.6-1.1-1-1.3-1.2-.4-1.4-1.6-2.5-3.1-2.6z" />
+        </svg>
+        <span class="text">
+          <span class="label"><span class="sr">Download for </span>Linux</span>
+          <span class="hint"></span>
+        </span>
+      </a>
+    </div>
+    <p class="alts" id="alts" hidden></p>
+    <small id="release" role="status">Checking for the latest release…</small>
     <noscript><a href="https://github.com/iluhaar/KuroCat/releases/latest">View latest release on GitHub</a></noscript>
 
     <!-- Add screenshots here, e.g. <img src="/iryna-gift/desktop.webp" alt="KuroCat on the desktop" /> -->
   </main>
   <script type="module">
-    const link = document.getElementById('download');
-    const details = document.getElementById('release');
-    details.textContent = 'Checking for the latest release…';
+    const downloads = document.getElementById('downloads');
+    const alts = document.getElementById('alts');
+    const releaseEl = document.getElementById('release');
+    const buttons = Object.fromEntries(
+      [...downloads.querySelectorAll('[data-os]')].map((el) => [el.dataset.os, el]),
+    );
+
+    const platform = navigator.userAgentData?.platform || navigator.platform || '';
+    const ua = navigator.userAgent;
+    const os = /android|iphone|ipad|ipod/i.test(ua)
+      ? null
+      : /^mac/i.test(platform) || /Mac OS X/i.test(ua)
+        ? 'macos'
+        : /^win/i.test(platform) || /Windows/i.test(ua)
+          ? 'windows'
+          : /linux/i.test(platform) || /Linux/i.test(ua)
+            ? 'linux'
+            : null;
+
     try {
-      const response = await fetch('https://api.github.com/repos/iluhaar/KuroCat/releases/latest');
+      const [arch, response] = await Promise.all([
+        detectArch(),
+        fetch('https://api.github.com/repos/iluhaar/KuroCat/releases/latest'),
+      ]);
       if (!response.ok && response.status !== 404) throw new Error(response.statusText);
 
       const release = response.ok ? await response.json() : null;
-      const installer = release?.assets.find(asset => /-x64-setup\.exe$/i.test(asset.name));
-      if (installer) {
-        link.href = installer.browser_download_url;
-        const size = (installer.size / 1_000_000).toFixed(1);
-        details.textContent = `Windows x64 · ${release.tag_name} · ${size} MB`;
+      const assets = release?.assets ?? [];
+      const find = (pattern) => assets.find((asset) => pattern.test(asset.name));
+      const mb = (asset) => `${(asset.size / 1_000_000).toFixed(1)} MB`;
+
+      const windows = find(/-x64-setup\.exe$/i) || find(/\.exe$/i);
+      const macos = find(/\.dmg$/i) || find(/macos.*\.tar\.gz$/i);
+      const linuxDeb = find(new RegExp(`linux-${arch}\\.deb$`, 'i'))
+        || find(/linux-amd64\.deb$/i)
+        || find(/linux-arm64\.deb$/i);
+      const linuxApp = find(new RegExp(`linux-${arch}\\.AppImage$`, 'i'))
+        || find(/linux-amd64\.AppImage$/i)
+        || find(/linux-arm64\.AppImage$/i);
+      const linux = linuxDeb || linuxApp;
+
+      bind(buttons.windows, windows, windows && (/-x64-/i.test(windows.name) ? `x64 · ${mb(windows)}` : mb(windows)));
+      bind(buttons.macos, macos, macos && (/\.dmg$/i.test(macos.name) ? `Universal · ${mb(macos)}` : `App · ${mb(macos)}`));
+      if (linux) {
+        const linuxArch = /arm64/i.test(linux.name) ? 'arm64' : 'amd64';
+        bind(buttons.linux, linux, `${/\.deb$/i.test(linux.name) ? linuxArch : 'AppImage'} · ${mb(linux)}`);
       } else {
-        link.textContent = 'Windows download coming soon';
-        details.textContent = 'Windows x64';
+        bind(buttons.linux, null);
+      }
+
+      if (os && buttons[os].href) {
+        buttons[os].classList.add('is-current');
+        const note = document.createElement('span');
+        note.className = 'sr';
+        note.textContent = ', for this computer';
+        buttons[os].querySelector('.label').append(note);
+        releaseEl.textContent = `For this computer · ${release.tag_name}`;
+      } else {
+        releaseEl.textContent = release?.tag_name || 'Windows, macOS, and Linux';
+      }
+
+      if (release) {
+        const used = new Set([windows, macos, linux].filter(Boolean).map((asset) => asset.browser_download_url));
+        const otherArch = arch === 'arm64' ? 'amd64' : 'arm64';
+        const extras = [
+          [linuxApp, 'Linux AppImage'],
+          [find(new RegExp(`linux-${otherArch}\\.deb$`, 'i'))
+            || find(new RegExp(`linux-${otherArch}\\.AppImage$`, 'i')), `Linux ${otherArch}`],
+        ];
+        for (const [asset, label] of extras) {
+          if (!asset || used.has(asset.browser_download_url)) continue;
+          used.add(asset.browser_download_url);
+          if (alts.childNodes.length) alts.append(' · ');
+          const link = document.createElement('a');
+          link.href = asset.browser_download_url;
+          link.title = asset.name;
+          link.textContent = label === 'Linux AppImage' ? `${label} · ${mb(asset)}` : label;
+          alts.append(link);
+        }
+        if (alts.childNodes.length) alts.prepend('Also: ');
+        if (alts.childNodes.length) alts.append(' · ');
+        const all = document.createElement('a');
+        all.href = release.html_url;
+        all.textContent = 'All downloads';
+        alts.append(all);
+        alts.hidden = false;
       }
     } catch {
+      const link = document.createElement('a');
+      link.className = 'download is-current';
       link.href = 'https://github.com/iluhaar/KuroCat/releases/latest';
       link.textContent = 'View latest release on GitHub';
-      details.textContent = 'Couldn’t check for the Windows installer.';
+      downloads.replaceChildren(link);
+      alts.hidden = true;
+      releaseEl.textContent = 'Couldn’t check for downloads.';
+    }
+
+    function bind(link, asset, hint) {
+      const hintEl = link.querySelector('.hint');
+      if (!asset) {
+        link.removeAttribute('href');
+        link.setAttribute('aria-disabled', 'true');
+        hintEl.textContent = 'Coming soon';
+        return;
+      }
+      link.href = asset.browser_download_url;
+      link.title = asset.name;
+      hintEl.textContent = hint;
+    }
+
+    async function detectArch() {
+      try {
+        const hints = await navigator.userAgentData?.getHighEntropyValues(['architecture']);
+        if (hints?.architecture) return /arm/i.test(hints.architecture) ? 'arm64' : 'amd64';
+      } catch { /* fall through to the user agent */ }
+      return /aarch64|arm64|armv8/i.test(navigator.userAgent) ? 'arm64' : 'amd64';
     }
   </script>
 </body>
